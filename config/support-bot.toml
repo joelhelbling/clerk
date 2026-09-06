@@ -1,0 +1,42 @@
+# Example profile: a support bot that triages customer email.
+# Ships with config/ as a template for `clerk admin profiles new`.
+
+[identity]
+name = "support-bot"
+description = "Handles customer support email"
+accounts = ["work-gmail"]               # which account(s) this agent may use
+
+[read]
+enabled = true
+# Which messages are visible (all constraints are ANDed):
+labels = ["INBOX", "support"]          # labels (Gmail) / folders (IMAP, Outlook)
+categories = ["primary", "social"]      # Gmail category filter (capability-gated)
+unread_only = false                     # restrict to unread
+senders = ["@support.com", "help@*"]    # glob patterns
+recipients = ["support@company.com"]    # glob patterns
+subject_pattern = ""                    # regex, empty = no constraint
+newer_than = "30d"                      # time window
+
+[send]
+enabled = false
+require_recipient = true                # must have valid recipient
+
+[draft]
+enabled = true                          # can create and edit drafts, but not send them
+
+[label]
+enabled = false
+allowed = ["support", "escalated"]     # only these labels can be applied
+can_create = false                      # can't create new labels
+can_remove = true                       # can remove labels from messages
+
+[move]
+enabled = false
+destinations = ["INBOX", "support"]    # only move to these
+sources = ["INBOX"]                     # only move from these
+
+[archive]
+enabled = true
+
+[delete]
+enabled = false

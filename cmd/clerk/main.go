@@ -13,11 +13,11 @@ import (
 
 // Global flags shared by all commands.
 var (
-	flagAgent  string
+	flagAgent   string
 	flagAccount string
-	flagDryRun bool
-	flagLimit  int
-	flagPlain  bool
+	flagDryRun  bool
+	flagLimit   int
+	flagPlain   bool
 	// flagJSON is accepted as a no-op so agents that reflexively pass
 	// --json are not rejected; JSON is the default output.
 	flagJSON bool

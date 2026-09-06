@@ -4,10 +4,10 @@ import "testing"
 
 func TestResolvePrecedence(t *testing.T) {
 	cases := []struct {
-		name    string
-		flag    string
-		env     string
-		want    string
+		name string
+		flag string
+		env  string
+		want string
 	}{
 		{"flag wins", "support-bot", "researcher", "support-bot"},
 		{"env when no flag", "", "researcher", "researcher"},

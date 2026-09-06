@@ -1,0 +1,27 @@
+# Example profile: pure read access, nothing else.
+
+[identity]
+name = "read-only"
+description = "Read-only access to the inbox"
+accounts = ["work-gmail"]
+
+[read]
+enabled = true
+
+[draft]
+enabled = false
+
+[send]
+enabled = false
+
+[label]
+enabled = false
+
+[move]
+enabled = false
+
+[archive]
+enabled = false
+
+[delete]
+enabled = false

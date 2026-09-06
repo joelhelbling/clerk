@@ -1,0 +1,30 @@
+# Example profile: an outbound dispatcher that cannot read.
+# Demonstrates that send does not imply read.
+
+[identity]
+name = "sender-only"
+description = "Dispatches outbound mail; cannot read"
+accounts = ["work-gmail"]
+
+[read]
+enabled = false
+
+[send]
+enabled = true
+to = ["@company.com", "@partner.org"]   # only send to these patterns
+require_recipient = true
+
+[draft]
+enabled = true
+
+[label]
+enabled = false
+
+[move]
+enabled = false
+
+[archive]
+enabled = false
+
+[delete]
+enabled = false

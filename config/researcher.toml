@@ -1,0 +1,28 @@
+# Example profile: a researcher that reads and drafts, but never sends.
+
+[identity]
+name = "researcher"
+description = "Reads and drafts; never sends"
+accounts = ["work-gmail"]
+
+[read]
+enabled = true
+labels = ["INBOX"]
+
+[draft]
+enabled = true
+
+[send]
+enabled = false
+
+[label]
+enabled = false
+
+[move]
+enabled = false
+
+[archive]
+enabled = true
+
+[delete]
+enabled = false
